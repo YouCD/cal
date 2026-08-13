@@ -1,0 +1,46 @@
+events:
+  - name: 小柚子
+    remark: 生日
+    month: 1
+    day: 27
+    lunar: true
+  - name: 奶奶
+    remark: 生日
+    month: 10
+    day: 18
+    lunar: true
+  - name: 爸爸
+    remark: 生日
+    month: 3
+    day: 10
+    lunar: true
+  - name: 妈妈
+    remark: 生日
+    month: 1
+    day: 5
+    lunar: true
+  - name: 岳父
+    remark: 生日
+    month: 9
+    day: 14
+    lunar: true
+  - name: 岳母
+    remark: 生日
+    month: 5
+    day: 8
+    lunar: true
+  - name: 小柚子妈妈
+    remark: 生日
+    month: 6
+    day: 1
+    lunar: true
+  - name: 小柚子妈妈
+    remark: 结婚纪念
+    month: 1
+    day: 17
+    lunar: false
+  - name: 小柚子妈妈
+    remark: 初识纪念
+    month: 8
+    day: 4
+    lunar: false
