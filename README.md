@@ -69,6 +69,8 @@ $ cal -j           # 输出 Waybar JSON
 在 `~/.config/cal/holiday.yaml` 创建配置文件，参考 [holiday.example.yaml](holiday.example.yaml)：
 
 ```yaml
+font: "Noto Sans CJK SC"   # Waybar 日历渲染字体（可选）
+
 events:
   - name: 小柚子
     remark: 生日
@@ -84,6 +86,10 @@ events:
 ```
 
 ### 字段说明
+
+`font`（可选）：Waybar tooltip 日历的显示字体，默认 `Noto Sans CJK SC`，可改为你已安装的字体（如 `Sarasa Gothic SC`、`WenQuanYi Micro Hei`）。
+
+`events` 为纪念日列表：
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |

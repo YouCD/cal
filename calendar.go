@@ -172,8 +172,8 @@ func renderCalendar(y, m int, today time.Time) string {
 
 	var b strings.Builder
 	title := fwDigits(fmt.Sprintf("%d年%d月", y, m)) + "\u3000" + lunarTitle(y, m)
-	b.WriteString("<span font='Noto Sans CJK SC' foreground='" + cFg + "'>" + padCenter(title, titleW) + "</span>\n")
-	b.WriteString("<span font='Noto Sans CJK SC'>")
+	b.WriteString("<span font='" + fontName() + "' foreground='" + cFg + "'>" + padCenter(title, titleW) + "</span>\n")
+	b.WriteString("<span font='" + fontName() + "'>")
 	var wh strings.Builder
 	for _, h := range weekHeaders {
 		fg := cFg
@@ -197,28 +197,28 @@ func renderCalendar(y, m int, today time.Time) string {
 				line2.WriteString(c.sub)
 			}
 		}
-		b.WriteString("<span font='Noto Sans CJK SC'>")
+		b.WriteString("<span font='" + fontName() + "'>")
 		b.WriteString(padVisualCenter(line1.String(), rowW))
 		b.WriteString("</span>\n")
-		b.WriteString("<span font='Noto Sans CJK SC'>")
+		b.WriteString("<span font='" + fontName() + "'>")
 		b.WriteString(padVisualCenter(line2.String(), rowW))
 		b.WriteString("</span>\n")
 		if idx != len(cells)-1 {
-			b.WriteString("<span font='Noto Sans CJK SC' size='xx-small'>")
+			b.WriteString("<span font='" + fontName() + "' size='xx-small'>")
 			b.WriteString(strings.Repeat("\u3000", 7*cellW))
 			b.WriteString("</span>\n")
 		}
 	}
 
-	b.WriteString("<span font='Noto Sans CJK SC' foreground='" + cDim + "'>")
+	b.WriteString("<span font='" + fontName() + "' foreground='" + cDim + "'>")
 	b.WriteString(strings.Repeat("ー", 7*cellW))
 	b.WriteString("</span>\n")
-	b.WriteString("<span font='Noto Sans CJK SC'>")
+	b.WriteString("<span font='" + fontName() + "'>")
 	b.WriteString(todayLine(today))
 	b.WriteString("</span>")
 	if cd := countdownText(today); cd != "" {
-		b.WriteString("\n<span font='Noto Sans CJK SC' size='xx-small'>" + strings.Repeat("\u3000", 7*cellW) + "</span>\n")
-		b.WriteString("<span font='Noto Sans CJK SC' foreground='" + cRed + "'>" + padVisualCenter(cd, rowW) + "</span>")
+		b.WriteString("\n<span font='" + fontName() + "' size='xx-small'>" + strings.Repeat("\u3000", 7*cellW) + "</span>\n")
+		b.WriteString("<span font='" + fontName() + "' foreground='" + cRed + "'>" + padVisualCenter(cd, rowW) + "</span>")
 	}
 	return b.String()
 }

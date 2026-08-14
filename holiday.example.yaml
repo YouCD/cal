@@ -1,3 +1,5 @@
+font: "Noto Sans CJK SC"
+
 events:
   - name: 小柚子
     remark: 生日
