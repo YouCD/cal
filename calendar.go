@@ -7,7 +7,9 @@ import (
 	"unicode/utf8"
 )
 
-const cellW = 3
+const cellW = 4
+const rowW = 7 * cellW * 2
+const titleW = 7 * cellW
 
 var weekHeaders = []string{"一", "二", "三", "四", "五", "六", "日"}
 var weekNames = []string{"周日", "周一", "周二", "周三", "周四", "周五", "周六"}
@@ -35,11 +37,12 @@ func fwDigits(s string) string {
 }
 
 func padFull(s string) string {
-	gap := cellW - utf8.RuneCountInString(s)
-	if gap <= 0 {
-		return s
+	body := s
+	if utf8.RuneCountInString(s) < cellW-2 {
+		body = s + strings.Repeat("\u3000", (cellW-2)-utf8.RuneCountInString(s))
 	}
-	return s + strings.Repeat("\u3000", gap)
+	side := (cellW - 2) / 2
+	return strings.Repeat("\u3000", side) + body + strings.Repeat("\u3000", side)
 }
 
 func isWideRune(r rune) bool {
@@ -54,7 +57,18 @@ func isWideRune(r rune) bool {
 
 func visualWidth(s string) int {
 	n := 0
+	inTag := false
 	for _, r := range s {
+		if inTag {
+			if r == '>' {
+				inTag = false
+			}
+			continue
+		}
+		if r == '<' {
+			inTag = true
+			continue
+		}
 		if isWideRune(r) {
 			n += 2
 		} else {
@@ -70,6 +84,16 @@ func padVisual(s string, w int) string {
 		return s
 	}
 	return s + strings.Repeat("\u3000", (gap+1)/2)
+}
+
+func padVisualCenter(s string, w int) string {
+	gap := w - visualWidth(s)
+	if gap <= 0 {
+		return s
+	}
+	left := gap / 2
+	right := gap - left
+	return strings.Repeat("\u3000", left/2) + strings.Repeat(" ", left%2) + s + strings.Repeat(" ", right%2) + strings.Repeat("\u3000", right/2)
 }
 
 func padCenter(s string, w int) string {
@@ -144,15 +168,18 @@ func renderCalendar(y, m int, today time.Time) string {
 
 	var b strings.Builder
 	title := fwDigits(fmt.Sprintf("%d年%d月", y, m)) + "\u3000" + lunarTitle(y, m)
-	b.WriteString("<span font='Noto Sans CJK SC' foreground='" + cFg + "'>" + padCenter(title, 21) + "</span>\n")
+	b.WriteString("<span font='Noto Sans CJK SC' foreground='" + cFg + "'>" + padCenter(title, titleW) + "</span>\n")
 	b.WriteString("<span font='Noto Sans CJK SC'>")
+	var wh strings.Builder
 	for _, h := range weekHeaders {
 		fg := cFg
 		if h == "六" || h == "日" {
 			fg = cRedDim
 		}
-		b.WriteString(fmt.Sprintf("<span foreground='%s'>%s</span>", fg, padFull(h)))
+		cell := padFull(h)
+		wh.WriteString(fmt.Sprintf("<span foreground='%s'>%s</span>", fg, cell))
 	}
+	b.WriteString(padVisualCenter(wh.String(), rowW))
 	b.WriteString("</span>\n")
 
 	for idx, row := range cells {
@@ -167,10 +194,10 @@ func renderCalendar(y, m int, today time.Time) string {
 			}
 		}
 		b.WriteString("<span font='Noto Sans CJK SC'>")
-		b.WriteString(line1.String())
+		b.WriteString(padVisualCenter(line1.String(), rowW))
 		b.WriteString("</span>\n")
 		b.WriteString("<span font='Noto Sans CJK SC'>")
-		b.WriteString(line2.String())
+		b.WriteString(padVisualCenter(line2.String(), rowW))
 		b.WriteString("</span>\n")
 		if idx != len(cells)-1 {
 			b.WriteString("<span font='Noto Sans CJK SC' size='xx-small'>")
@@ -187,7 +214,7 @@ func renderCalendar(y, m int, today time.Time) string {
 	b.WriteString("</span>")
 	if cd := countdownText(today); cd != "" {
 		b.WriteString("\n<span font='Noto Sans CJK SC' size='xx-small'>" + strings.Repeat("\u3000", 7*cellW) + "</span>\n")
-		b.WriteString("<span font='Noto Sans CJK SC' foreground='" + cRed + "'>" + padVisual(cd, 42) + "</span>")
+		b.WriteString("<span font='Noto Sans CJK SC' foreground='" + cRed + "'>" + padVisualCenter(cd, rowW) + "</span>")
 	}
 	return b.String()
 }
@@ -211,7 +238,7 @@ func todayLine(today time.Time) string {
 	}
 	var b strings.Builder
 	b.WriteString(fmt.Sprintf("<span foreground='%s'>", cFg))
-	b.WriteString(padVisual(strings.Join(parts, "  "), 42))
+	b.WriteString(padVisualCenter(strings.Join(parts, "  "), rowW))
 	b.WriteString("</span>")
 	return b.String()
 }
