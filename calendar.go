@@ -211,7 +211,7 @@ func renderCalendar(y, m int, today time.Time) string {
 	}
 
 	b.WriteString("<span font='Noto Sans CJK SC' foreground='" + cDim + "'>")
-	b.WriteString(strings.Repeat("─", 7*cellW))
+	b.WriteString(strings.Repeat("ー", 7*cellW))
 	b.WriteString("</span>\n")
 	b.WriteString("<span font='Noto Sans CJK SC'>")
 	b.WriteString(todayLine(today))

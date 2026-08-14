@@ -20,15 +20,8 @@ type Config struct {
 }
 
 func configPath() string {
-	exe, err := os.Executable()
-	if err == nil {
-		p := filepath.Join(filepath.Dir(exe), "holiday.yaml")
-		if _, err := os.Stat(p); err == nil {
-			return p
-		}
-	}
-	if wd, err := os.Getwd(); err == nil {
-		return filepath.Join(wd, "holiday.yaml")
+	if home, err := os.UserHomeDir(); err == nil {
+		return filepath.Join(home, ".config", "cal", "holiday.yaml")
 	}
 	return "holiday.yaml"
 }

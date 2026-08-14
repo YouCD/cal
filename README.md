@@ -43,13 +43,30 @@ go build -o cal .
 | 参数 | 说明 |
 | --- | --- |
 | `-d`, `--date` | 时间后追加显示日期，如 `周五 09:16:03 08-14` |
+| `-t`, `--term` | 强制终端模式，输出彩色月历文本 |
+| `-j`, `--json` | 强制 JSON 模式（Waybar 输出格式） |
 | `next` | 切换到下个月 |
 | `prev` | 切换到上个月 |
 | `today` | 回到当前月 |
+| `<month> <year>` | 显示指定年月，如 `cal 1 2026` |
+
+## 终端（CLI）模式
+
+除 Waybar 外，也可直接在终端查看日历。程序会自动检测输出是否为终端：
+
+- **终端运行**：自动显示彩色月历（今天高亮、周末/放假红色、补班灰色）
+- **Waybar / 管道调用**：自动输出 JSON，无需改动现有配置
+- 也可用 `-t` 强制终端模式、`-j` 强制 JSON 模式
+
+```bash
+$ cal              # 终端里直接看月历
+$ cal next         # 翻到下个月
+$ cal -j           # 输出 Waybar JSON
+```
 
 ## 自定义纪念日
 
-在可执行文件所在目录（或当前工作目录）创建 `holiday.yaml`，参考 [holiday.example.yaml](holiday.example.yaml)：
+在 `~/.config/cal/holiday.yaml` 创建配置文件，参考 [holiday.example.yaml](holiday.example.yaml)：
 
 ```yaml
 events:
@@ -76,7 +93,7 @@ events:
 | `day` | int | 是 | 日（1-31） |
 | `lunar` | bool | 是 | `true` 表示农历日期，`false` 表示公历日期 |
 
-> `holiday.yaml` 已在 `.gitignore` 中忽略，避免提交个人纪念日信息；团队共享的配置请复制到 `holiday.example.yaml`。
+> 配置读取自 `~/.config/cal/holiday.yaml`；`holiday.yaml` 已在 `.gitignore` 中忽略，避免提交个人纪念日信息；团队共享的配置请复制到 `holiday.example.yaml`。
 
 配置生效后，日历 tooltip 底部会显示距离下一个纪念日的倒计时，例如：
 
