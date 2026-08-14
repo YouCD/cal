@@ -1,6 +1,6 @@
-# Cal - Waybar 日历小工具
+# Cal - 日历小工具
 
-一个为 [Waybar](https://github.com/Alexays/Waybar) 定制的日历工具，鼠标悬停即可查看月历，支持农历、法定节假日与自定义纪念日。
+一个终端与 [Waybar](https://github.com/Alexays/Waybar) 两用的日历工具：在终端直接查看彩色月历，或挂到 Waybar 悬停显示，支持农历、法定节假日与自定义纪念日。
 
 ![截图](doc/image/1.png)
 
@@ -53,6 +53,8 @@ go build -o cal .
 ## 终端（CLI）模式
 
 除 Waybar 外，也可直接在终端查看日历。程序会自动检测输出是否为终端：
+
+![终端效果](doc/image/2.png)
 
 - **终端运行**：自动显示彩色月历（今天高亮、周末/放假红色、补班灰色）
 - **Waybar / 管道调用**：自动输出 JSON，无需改动现有配置
