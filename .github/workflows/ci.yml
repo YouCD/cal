@@ -24,7 +24,13 @@ jobs:
         run: go vet ./...
 
       - name: 编译
-        run: go build ./...
+        run: go build -o cal .
 
       - name: 单元测试
         run: go test ./...
+
+      - name: 上传制品
+        uses: actions/upload-artifact@v4
+        with:
+          name: cal-linux-amd64
+          path: cal

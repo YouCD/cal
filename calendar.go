@@ -7,12 +7,16 @@ import (
 	"unicode/utf8"
 )
 
-const cellW = 4
-const rowW = 7 * cellW * 2
-const titleW = 7 * cellW
+const (
+	cellW  = 4
+	rowW   = 7 * cellW * 2
+	titleW = 7 * cellW
+)
 
-var weekHeaders = []string{"一", "二", "三", "四", "五", "六", "日"}
-var weekNames = []string{"周日", "周一", "周二", "周三", "周四", "周五", "周六"}
+var (
+	weekHeaders = []string{"一", "二", "三", "四", "五", "六", "日"}
+	weekNames   = []string{"周日", "周一", "周二", "周三", "周四", "周五", "周六"}
+)
 
 const (
 	cFg     = "#cfcfcf"

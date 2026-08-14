@@ -34,7 +34,7 @@ func readState() (int, int) {
 }
 
 func writeState(y, m int) error {
-	return os.WriteFile(statePath(), []byte(fmt.Sprintf("%d-%02d", y, m)), 0644)
+	return os.WriteFile(statePath(), []byte(fmt.Sprintf("%d-%02d", y, m)), 0o644)
 }
 
 func shiftMonth(delta int) {

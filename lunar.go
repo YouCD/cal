@@ -18,11 +18,11 @@ type DayInfo struct {
 
 var blockedSolarFestivals = map[string]bool{
 	"全国中小学生安全教育日": true,
-	"母亲节":             true,
-	"全国助残日":          true,
-	"全民国防教育日":        true,
-	"世界住房日":          true,
-	"感恩节":             true,
+	"母亲节":         true,
+	"全国助残日":       true,
+	"全民国防教育日":     true,
+	"世界住房日":       true,
+	"感恩节":         true,
 }
 
 func firstText(l *list.List) string {
