@@ -35,7 +35,7 @@ func readState() (int, int) {
 
 func writeState(y, m int) error {
 	p := statePath()
-	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(p), 0o750); err != nil {
 		return fmt.Errorf("create state dir %s: %w", filepath.Dir(p), err)
 	}
 	if err := os.WriteFile(p, []byte(fmt.Sprintf("%d-%02d", y, m)), 0o644); err != nil {

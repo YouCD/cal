@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -154,7 +155,7 @@ func renderCalendar(y, m int, today time.Time) string {
 		isToday := t.Year() == today.Year() && t.Month() == today.Month() && t.Day() == today.Day()
 		attr, weight := cellAttr(isToday, isWeekend, info.Off, info.Work)
 		col := (d - 1 + offset) % 7
-		text, sub := fwDigits(fmt.Sprint(d)), info.Sub
+		text, sub := fwDigits(strconv.Itoa(d)), info.Sub
 		text, sub = padFull(text), padFull(sub)
 		cells[(d-1+offset)/7][col] = cell{
 			text: fmt.Sprintf("<span%s%s>%s</span>", attr, weight, text),

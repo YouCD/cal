@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -68,7 +69,7 @@ func renderTerm(y, m int, today time.Time) string {
 		wd := int(t.Weekday())
 		isWeekend := wd == 0 || wd == 6
 		isToday := t.Year() == today.Year() && t.Month() == today.Month() && t.Day() == today.Day()
-		text, sub := fwDigits(fmt.Sprint(d)), info.Sub
+		text, sub := fwDigits(strconv.Itoa(d)), info.Sub
 		text, sub = padFull(text), padFull(sub)
 		col := (d - 1 + offset) % 7
 		grid[(d-1+offset)/7][col] = tcell{

@@ -56,7 +56,7 @@ func findNextHoliday(days []Day, after time.Time) (string, time.Time, time.Time)
 
 func formatCountdown(name string, start, end time.Time, days int) string {
 	if days == 0 {
-		return fmt.Sprintf("今天是%s", name)
+		return "今天是" + name
 	}
 	s := start.Format("01/02")
 	e := end.Format("01/02")
