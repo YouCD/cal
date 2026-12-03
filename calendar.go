@@ -82,16 +82,8 @@ func visualWidth(s string) int {
 	return n
 }
 
-func padVisual(s string, w int) string {
-	gap := w - visualWidth(s)
-	if gap <= 0 {
-		return s
-	}
-	return s + strings.Repeat("\u3000", (gap+1)/2)
-}
-
-func padVisualCenter(s string, w int) string {
-	gap := w - visualWidth(s)
+func padVisualCenter(s string) string {
+	gap := rowW - visualWidth(s)
 	if gap <= 0 {
 		return s
 	}
@@ -183,7 +175,7 @@ func renderCalendar(y, m int, today time.Time) string {
 		cell := padFull(h)
 		wh.WriteString(fmt.Sprintf("<span foreground='%s'>%s</span>", fg, cell))
 	}
-	b.WriteString(padVisualCenter(wh.String(), rowW))
+	b.WriteString(padVisualCenter(wh.String()))
 	b.WriteString("</span>\n")
 
 	for idx, row := range cells {
@@ -198,10 +190,10 @@ func renderCalendar(y, m int, today time.Time) string {
 			}
 		}
 		b.WriteString("<span font='" + fontName() + "'>")
-		b.WriteString(padVisualCenter(line1.String(), rowW))
+		b.WriteString(padVisualCenter(line1.String()))
 		b.WriteString("</span>\n")
 		b.WriteString("<span font='" + fontName() + "'>")
-		b.WriteString(padVisualCenter(line2.String(), rowW))
+		b.WriteString(padVisualCenter(line2.String()))
 		b.WriteString("</span>\n")
 		if idx != len(cells)-1 {
 			b.WriteString("<span font='" + fontName() + "' size='xx-small'>")
@@ -218,7 +210,7 @@ func renderCalendar(y, m int, today time.Time) string {
 	b.WriteString("</span>")
 	if cd := countdownText(today); cd != "" {
 		b.WriteString("\n<span font='" + fontName() + "' size='xx-small'>" + strings.Repeat("\u3000", 7*cellW) + "</span>\n")
-		b.WriteString("<span font='" + fontName() + "' foreground='" + cRed + "'>" + padVisualCenter(cd, rowW) + "</span>")
+		b.WriteString("<span font='" + fontName() + "' foreground='" + cRed + "'>" + padVisualCenter(cd) + "</span>")
 	}
 	return b.String()
 }
@@ -242,7 +234,7 @@ func todayLine(today time.Time) string {
 	}
 	var b strings.Builder
 	b.WriteString(fmt.Sprintf("<span foreground='%s'>", cFg))
-	b.WriteString(padVisualCenter(strings.Join(parts, "  "), rowW))
+	b.WriteString(padVisualCenter(strings.Join(parts, "  ")))
 	b.WriteString("</span>")
 	return b.String()
 }

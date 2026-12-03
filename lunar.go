@@ -29,7 +29,10 @@ func firstText(l *list.List) string {
 	if l == nil || l.Front() == nil {
 		return ""
 	}
-	return l.Front().Value.(string)
+	if s, ok := l.Front().Value.(string); ok {
+		return s
+	}
+	return ""
 }
 
 func firstTextExcept(l *list.List) string {
@@ -37,7 +40,7 @@ func firstTextExcept(l *list.List) string {
 		return ""
 	}
 	for e := l.Front(); e != nil; e = e.Next() {
-		if s := e.Value.(string); !blockedSolarFestivals[s] {
+		if s, ok := e.Value.(string); ok && !blockedSolarFestivals[s] {
 			return s
 		}
 	}

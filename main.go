@@ -21,6 +21,24 @@ func isTTY(f *os.File) bool {
 	return err == nil && fi.Mode()&os.ModeCharDevice != 0
 }
 
+const usage = `用法: cal [选项] [子命令 | 月 年]
+
+选项:
+  -d, --date        时间后追加显示日期
+  -t, --term        强制终端模式，输出彩色月历
+  -j, --json        强制 JSON 模式（Waybar 输出格式）
+  -h, --help        显示帮助
+
+子命令:
+  next              切换到下个月
+  prev              切换到上个月
+  today             回到当前月
+  <月> <年>         显示指定年月，如 cal 1 2026
+
+不带参数运行时，终端直接显示彩色月历；Waybar/管道调用输出 JSON。
+配置文件: ~/.config/cal/holiday.yaml
+`
+
 func main() {
 	args := os.Args[1:]
 
@@ -36,6 +54,9 @@ func main() {
 			term = true
 		case "-j", "--json":
 			jsonOut = true
+		case "-h", "--help":
+			fmt.Print(usage)
+			return
 		default:
 			sub = append(sub, a)
 		}

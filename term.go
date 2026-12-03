@@ -119,7 +119,7 @@ func renderTerm(y, m int, today time.Time) string {
 	b.WriteString(strings.Repeat("ー", 7*cellW) + "\n")
 	b.WriteString(stripTags(todayLine(today)) + "\n")
 	if cd := countdownText(today); cd != "" {
-		b.WriteString(padVisualCenter(cd, rowW) + "\n")
+		b.WriteString(padVisualCenter(cd) + "\n")
 	}
 	return b.String()
 }

@@ -49,7 +49,10 @@ func fetchYear(year int) []Day {
 	holidays := HolidayUtil.GetHolidaysByYear(year)
 	days := make([]Day, 0, holidays.Len()+10)
 	for e := holidays.Front(); e != nil; e = e.Next() {
-		h := e.Value.(*HolidayUtil.Holiday)
+		h, ok := e.Value.(*HolidayUtil.Holiday)
+		if !ok {
+			continue
+		}
 		days = append(days, Day{
 			Name:     h.GetName(),
 			Date:     h.GetDay(),
@@ -67,8 +70,12 @@ func fetchLunarFestivals(year int) []Day {
 		solar := calendar.NewSolarFromYmd(d.Year(), int(d.Month()), d.Day())
 		lunar := solar.GetLunar()
 		for e := lunar.GetFestivals().Front(); e != nil; e = e.Next() {
+			s, ok := e.Value.(string)
+			if !ok {
+				continue
+			}
 			days = append(days, Day{
-				Name:     e.Value.(string),
+				Name:     s,
 				Date:     solar.ToYmd(),
 				IsOffDay: true,
 			})

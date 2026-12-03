@@ -34,7 +34,14 @@ func readState() (int, int) {
 }
 
 func writeState(y, m int) error {
-	return os.WriteFile(statePath(), []byte(fmt.Sprintf("%d-%02d", y, m)), 0o644)
+	p := statePath()
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		return fmt.Errorf("create state dir %s: %w", filepath.Dir(p), err)
+	}
+	if err := os.WriteFile(p, []byte(fmt.Sprintf("%d-%02d", y, m)), 0o644); err != nil {
+		return fmt.Errorf("write state %s: %w", p, err)
+	}
+	return nil
 }
 
 func shiftMonth(delta int) {
@@ -49,10 +56,14 @@ func shiftMonth(delta int) {
 		nm += 12
 		ny--
 	}
-	writeState(ny, nm)
+	if err := writeState(ny, nm); err != nil {
+		fmt.Fprintf(os.Stderr, "cal: %v\n", err)
+	}
 }
 
 func resetState() {
 	t := time.Now()
-	writeState(t.Year(), int(t.Month()))
+	if err := writeState(t.Year(), int(t.Month())); err != nil {
+		fmt.Fprintf(os.Stderr, "cal: %v\n", err)
+	}
 }
