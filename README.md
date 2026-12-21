@@ -15,6 +15,12 @@
 
 ## 安装
 
+### go install
+
+```bash
+go install github.com/YouCD/cal@latest
+```
+
 ### 编译
 
 ```bash

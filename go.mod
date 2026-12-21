@@ -1,4 +1,4 @@
-module cal
+module github.com/YouCD/cal
 
 go 1.27.1
 
